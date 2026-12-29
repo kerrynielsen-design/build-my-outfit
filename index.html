@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f0e9"><link rel="manifest" href="manifest.webmanifest">
+<title>Build My Outfit</title>
+<style>
+:root{--ink:#51483f;--muted:#887b6e;--paper:#f7f3ed;--card:#fffdfa;--sand:#e9dfd3;--accent:#806e5e;--line:#e6ddd3}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}header{padding:24px 20px 16px;max-width:900px;margin:auto}h1{font-family:Georgia,serif;font-weight:500;font-size:30px;margin:0}header p{margin:5px 0;color:var(--muted);letter-spacing:.12em;font-size:10px}.wrap{max-width:900px;margin:auto;padding:0 16px 40px}.hero{background:var(--sand);border-radius:20px;padding:20px;margin-bottom:16px}.hero h2{font:25px Georgia,serif;margin:5px 0 8px}.hero p{color:#75685c;margin:0 0 14px}.nav{display:flex;gap:8px;overflow:auto;margin:14px 0}.nav button{flex:1;min-width:95px}.btn,button{border:0;border-radius:12px;padding:11px 14px;background:var(--accent);color:white;font-weight:600;cursor:pointer}.btn.secondary,button.secondary{background:#eee7df;color:var(--ink)}button.active{background:#51483f;color:white}.section{display:none}.section.active{display:block}.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 12px}h2{font:24px Georgia,serif;font-weight:500;margin:0}.muted{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}.item,.look{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;overflow:hidden}.photo{height:145px;border-radius:12px;background:#f0eae2;display:flex;align-items:center;justify-content:center;color:#9a8b7b;font-size:42px;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}.item strong{display:block;margin:8px 0 2px}.tag{font-size:11px;color:var(--muted)}.item-actions{display:flex;justify-content:flex-end;margin-top:8px}.tiny{padding:6px 9px;font-size:12px;background:#eee7df;color:var(--ink)}label{display:block;font-size:13px;color:var(--muted);margin:10px 0 5px}input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);font:inherit}.form{background:white;border:1px solid var(--line);padding:14px;border-radius:16px;margin:12px 0}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.look{padding:15px}.look h3{font:20px Georgia,serif;margin:7px 0}.pieces{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.pill{background:#f0eae2;border-radius:20px;padding:7px 10px;font-size:12px}.empty{background:white;border:1px dashed #d8cabb;border-radius:16px;padding:25px;text-align:center;color:var(--muted)}.foot{text-align:center;color:#998c80;font-size:11px;margin:28px 0 0}@media(min-width:700px){.hero{padding:26px}.photo{height:175px}}
+</style>
+</head>
+<body>
+<header><h1>build my outfit</h1><p>YOUR CLOSET. YOUR STYLE.</p></header>
+<main class="wrap">
+<div class="hero"><div class="muted">YOUR PERSONAL STYLE STUDIO</div><h2>Wear what you already love.</h2><p>Organize your wardrobe and discover fresh combinations from the pieces you own.</p><button onclick="show('stylist')">✧ Style an outfit</button></div>
+<nav class="nav"><button class="active" data-tab="closet" onclick="show('closet')">My Closet</button><button class="secondary" data-tab="stylist" onclick="show('stylist')">Style Me</button><button class="secondary" data-tab="favorites" onclick="show('favorites')">♡ Favorites</button></nav>
+<section id="closet" class="section active">
+<div class="topline"><div><h2>My Closet</h2><div class="muted" id="count">0 pieces</div></div><button onclick="toggleForm()">＋ Add piece</button></div>
+<div id="addForm" class="form" hidden><h3 style="margin:0;font:20px Georgia,serif">Add to your closet</h3>
+<label>Photo (take a picture or choose one)</label><input id="photo" type="file" accept="image/*" capture="environment">
+<label>Item name</label><input id="name" placeholder="e.g. Cream knit sweater">
+<div class="row"><div><label>Category</label><select id="category"><option>Top</option><option>Bottom</option><option>Dress</option><option>Skirt</option><option>Jacket</option><option>Shoes</option><option>Accessory</option></select></div><div><label>Color</label><select id="color"><option>Black</option><option>White</option><option>Cream</option><option>Beige</option><option>Brown</option><option>Camel</option><option>Navy</option><option>Blue</option><option>Gray</option><option>Green</option><option>Pink</option><option>Red</option><option>Gold</option><option>Other</option></select></div></div>
+<label>Occasion</label><select id="occasion"><option>Any</option><option>Work</option><option>Casual</option><option>Dressy</option><option>Church</option><option>Date night</option></select>
+<div style="display:flex;gap:8px;margin-top:14px"><button onclick="addItem()">Save item</button><button class="secondary" onclick="toggleForm()">Cancel</button></div></div>
+<div id="items" class="grid"></div><div id="closetEmpty" class="empty" hidden>Your closet is waiting. Add a photo of your first clothing piece.</div>
+</section>
+<section id="stylist" class="section">
+<div class="topline"><div><h2>Your outfit stylist</h2><div class="muted">Build looks from your own wardrobe.</div></div></div>
+<div class="form"><label>What are you dressing for?</label><select id="event"><option>Work</option><option>Casual</option><option>Church</option><option>Date night</option><option>Dressy</option><option>Any occasion</option></select><button style="margin-top:12px" onclick="generate()">Generate outfits ✧</button></div>
+<div id="outfits"></div>
+</section>
+<section id="favorites" class="section"><div class="topline"><h2>Favorite outfits</h2></div><div id="saved"></div></section>
+<div class="foot">BUILD MY OUTFIT · YOUR PERSONAL WARDROBE COMPANION</div>
+</main>
+<script>
+const KEY='bmo_items_v1', FKEY='bmo_favs_v1';
+let items=JSON.parse(localStorage.getItem(KEY)||'[]'), favs=JSON.parse(localStorage.getItem(FKEY)||'[]'), generated=[];
+function persist(){localStorage.setItem(KEY,JSON.stringify(items));localStorage.setItem(FKEY,JSON.stringify(favs));render()}
+function show(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.nav button').forEach(b=>{let a=b.dataset.tab===id;b.classList.toggle('active',a);b.classList.toggle('secondary',!a)});if(id==='favorites')renderFavs()}
+function toggleForm(){let f=document.getElementById('addForm');f.hidden=!f.hidden}
+function addItem(){let name=document.getElementById('name').value.trim();if(!name){alert('Please enter an item name.');return}let file=document.getElementById('photo').files[0];let save=(photo)=>{items.unshift({id:Date.now(),name,category:document.getElementById('category').value,color:document.getElementById('color').value,occasion:document.getElementById('occasion').value,photo});persist();document.getElementById('name').value='';document.getElementById('photo').value='';document.getElementById('addForm').hidden=true};if(file){let r=new FileReader();r.onload=()=>save(r.result);r.readAsDataURL(file)}else save('')}
+function render(){document.getElementById('count').textContent=items.length+' pieces in your wardrobe';document.getElementById('closetEmpty').hidden=items.length>0;document.getElementById('items').innerHTML=items.map(x=>`<article class="item"><div class="photo">${x.photo?`<img src="${x.photo}" alt="">`:'♧'}</div><strong>${esc(x.name)}</strong><div class="tag">${esc(x.category)} · ${esc(x.color)}</div><div class="item-actions"><button class="tiny" onclick="removeItem(${x.id})">Remove</button></div></article>`).join('')}
+function removeItem(id){if(confirm('Remove this piece from your closet?')){items=items.filter(x=>x.id!==id);persist()}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function generate(){let event=document.getElementById('event').value;let eligible=items.filter(x=>x.occasion==='Any'||event==='Any occasion'||x.occasion===event||x.occasion==='Casual');let tops=eligible.filter(x=>x.category==='Top'), bottoms=eligible.filter(x=>['Bottom','Skirt'].includes(x.category)), shoes=eligible.filter(x=>x.category==='Shoes'), jackets=eligible.filter(x=>x.category==='Jacket'), dresses=eligible.filter(x=>x.category==='Dress'), accessories=eligible.filter(x=>x.category==='Accessory');let combos=[];function add(parts){if(parts.length>=2)combos.push(parts)}
+if(dresses.length){dresses.forEach(d=>add([d,...shoes.slice(0,2),...jackets.slice(0,1),...accessories.slice(0,1)]))}
+tops.forEach(t=>bottoms.forEach(b=>add([t,b,...jackets.slice(0,1),...shoes.slice(0,1),...accessories.slice(0,1)])));
+if(!combos.length){document.getElementById('outfits').innerHTML='<div class="empty">Add at least one top and one bottom, or a dress, to start generating outfits. Shoes and accessories make your looks even better.</div>';return}
+generated=combos.slice(0,8);document.getElementById('outfits').innerHTML=generated.map((parts,i)=>`<article class="look"><div class="tag">LOOK ${i+1} · ${esc(event.toUpperCase())}</div><h3>${lookName(parts)}</h3><div class="pieces">${parts.map(p=>`<span class="pill">${esc(p.name)}</span>`).join('')}</div><div class="muted">Palette: ${[...new Set(parts.map(p=>p.color))].join(' · ')}</div><button style="margin-top:13px" onclick="saveLook(${i})">♡ Save outfit</button></article>`).join('')}
+function lookName(parts){let colors=parts.map(p=>p.color);return colors.includes('Cream')||colors.includes('Beige')||colors.includes('Camel')?'Softly Coordinated': 'Everyday Classic'}
+function saveLook(i){let l=generated[i];if(l&&!favs.some(f=>f.ids.join(',')===l.map(x=>x.id).join(','))){favs.push({name:lookName(l),ids:l.map(x=>x.id)});persist();alert('Saved to favorites!')}}
+function renderFavs(){let el=document.getElementById('saved');el.innerHTML=favs.length?favs.map((f,i)=>`<article class="look"><h3>${esc(f.name)}</h3><div class="pieces">${f.ids.map(id=>items.find(x=>x.id===id)).filter(Boolean).map(x=>`<span class="pill">${esc(x.name)}</span>`).join('')}</div><button class="tiny" onclick="favs.splice(${i},1);persist();renderFavs()">Remove favorite</button></article>`).join(''):'<div class="empty">Save outfits you love and they will appear here.</div>'}
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
